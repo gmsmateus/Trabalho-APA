@@ -1,0 +1,4 @@
+c Exemplo simples de 3-SAT (3 variaveis, 2 clausulas)
+p cnf 3 2
+1 -2 3 0
+-1 2 -3 0   
