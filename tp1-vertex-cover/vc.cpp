@@ -13,6 +13,15 @@ int verticeLiteral(int lit) {
     return 2 * (-lit - 1) + 1;
 }
 
+bool literalVerdadeiro(int lit, const Atribuicao& a) {
+    int var = (lit > 0) ? lit : -lit;
+    if (var < 1 || var >= static_cast<int>(a.size())) {
+        return false;
+    }
+    bool valVar = a[var];
+    return (lit > 0) ? valVar : !valVar;
+}
+
 } // namespace
 
 InstanciaVC reduzir(const Instancia3SAT& f) {
@@ -48,4 +57,41 @@ InstanciaVC reduzir(const Instancia3SAT& f) {
     }
 
     return inst;
+}
+
+Cobertura ida(int n, const std::vector<Clausula>& clausulas,
+              const InstanciaVC& I, const Atribuicao& a) {
+    (void)I;
+    int m = static_cast<int>(clausulas.size());
+    Cobertura cobertura;
+    cobertura.reserve(n + 2 * m);
+
+    // 1. Escolhe 1 vertice por gadget de variavel (n vertices)
+    for (int i = 0; i < n; ++i) {
+        bool val = (i + 1 < static_cast<int>(a.size())) ? a[i + 1] : false;
+        int vPos = 2 * i;
+        int vNeg = 2 * i + 1;
+        cobertura.push_back(val ? vPos : vNeg);
+    }
+
+    // 2. Para cada clausula, deixa 1 literal verdadeiro fora e pega os outros 2 (2*m vertices)
+    int baseClausulas = 2 * n;
+    for (int j = 0; j < m; ++j) {
+        int livre = 0;
+        for (int p = 0; p < 3; ++p) {
+            if (literalVerdadeiro(clausulas[j][p], a)) {
+                livre = p;
+                break;
+            }
+        }
+
+        int base = baseClausulas + 3 * j;
+        for (int p = 0; p < 3; ++p) {
+            if (p != livre) {
+                cobertura.push_back(base + p);
+            }
+        }
+    }
+
+    return cobertura;
 }
