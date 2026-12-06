@@ -1,5 +1,6 @@
 #include "../src/vc.h"
 #include <stdexcept>
+#include <vector>
 
 namespace {
 
@@ -94,4 +95,27 @@ Cobertura ida(int n, const std::vector<Clausula>& clausulas,
     }
 
     return cobertura;
+}
+
+Atribuicao volta(int n, const std::vector<Clausula>& clausulas,
+                   const InstanciaVC& I, const Cobertura& C) {
+    (void)clausulas;
+    int totalVertices = (I.nv > 0) ? I.nv : (2 * n);
+    std::vector<bool> naCobertura(totalVertices, false);
+
+    for (int v : C) {
+        if (v >= 0 && v < totalVertices) {
+            naCobertura[v] = true;
+        }
+    }
+
+    Atribuicao a(n + 1, false);
+    for (int i = 0; i < n; ++i) {
+        int vPos = 2 * i;
+        if (vPos < totalVertices && naCobertura[vPos]) {
+            a[i + 1] = true;
+        }
+    }
+
+    return a;
 }
