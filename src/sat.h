@@ -19,3 +19,7 @@ Instancia3SAT gerarAleatoria(int n, int m, unsigned semente);
 
 // Solver de SAT (backtracking). Se for satisfatível, devolve true e preenche 'a'.
 bool resolverSAT(const Instancia3SAT& f, Atribuicao& a);
+
+// Grava a fórmula em DIMACS. O comentário (opcional) vira uma linha "c ...".
+void salvarInstancia(const Instancia3SAT& f, const std::string& arquivo,
+                     const std::string& comentario = "");
