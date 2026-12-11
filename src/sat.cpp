@@ -1,4 +1,3 @@
-// sat.cpp
 #include "sat.h"
 #include <cstdlib>
 #include <fstream>
@@ -6,7 +5,6 @@
 #include <sstream>
 #include <stdexcept>
 
-// ---------- leitura (DIMACS) ----------
 Instancia3SAT carregarInstancia(const std::string& arquivo) {
     std::ifstream in(arquivo);
     if (!in) throw std::runtime_error("nao foi possivel abrir " + arquivo);
@@ -54,7 +52,6 @@ bool avaliar(const Instancia3SAT& f, const Atribuicao& a) {
     return true;
 }
 
-// ---------- gerador aleatório ----------
 Instancia3SAT gerarAleatoria(int n, int m, unsigned semente) {
     if (n < 3) throw std::invalid_argument("precisa de n >= 3 (3 variaveis distintas)");
     std::mt19937 rng(semente);
@@ -75,13 +72,11 @@ Instancia3SAT gerarAleatoria(int n, int m, unsigned semente) {
     return f;
 }
 
-// ---------- solver de SAT (backtracking com poda) ----------
-
 static bool clausulaFalsa(const Clausula& c, const std::vector<int>& val) {
     for (int l : c) {
         int x = val[std::abs(l)];
-        if (x == -1) return false;            
-        if ((x == 1) == (l > 0)) return false; 
+        if (x == -1) return false;
+        if ((x == 1) == (l > 0)) return false;
     }
     return true;
 }
@@ -95,7 +90,7 @@ static bool buscar(const Instancia3SAT& f, std::vector<int>& val, int i) {
             if (clausulaFalsa(c, val)) { ok = false; break; }
         if (ok && buscar(f, val, i + 1)) return true;
     }
-    val[i] = -1;       
+    val[i] = -1;
     return false;
 }
 
