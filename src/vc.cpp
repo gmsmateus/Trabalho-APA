@@ -76,11 +76,19 @@ Atribuicao volta(int n, const std::vector<Clausula>& clausulas,
                  const InstanciaVC& I, const Cobertura& C) {
     (void)clausulas;
     std::vector<char> emC(I.nv, 0);
-    for (int v : C) emC[v] = 1;
+    for (int v : C) {
+        if (v >= 0 && v < I.nv) {
+            emC[v] = 1;
+        }
+    }
 
     Atribuicao a(n + 1, false);
-    for (int i = 1; i <= n; i++)
-        a[i] = emC[2 * (i - 1)];     // vértice de xi na cobertura => xi = V
+    for (int i = 1; i <= n; i++) {
+        int vPos = 2 * (i - 1);
+        if (vPos < I.nv) {
+            a[i] = (emC[vPos] != 0);
+        }
+    }
     return a;
 }
 
